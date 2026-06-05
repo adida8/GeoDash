@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GeoDash — Mirror Maze</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --accent: #58a6ff;
+    --danger: #ff5d5d;
+    --goal: #3fb950;
+    --player: #f0c040;
+    --wall: #2d3748;
+    --grid: #1c2330;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: #e6edf3;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    overflow: hidden;
+  }
+  #app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px;
+  }
+  header {
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 4vw, 34px);
+    letter-spacing: 1px;
+  }
+  h1 span { color: var(--accent); }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #8b949e;
+  }
+  .hud {
+    display: flex;
+    gap: 22px;
+    font-size: 15px;
+    background: var(--panel);
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid #21262d;
+  }
+  .hud b { color: var(--accent); }
+  .stage {
+    position: relative;
+  }
+  canvas {
+    background: var(--panel);
+    border: 2px solid #21262d;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    touch-action: none;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    background: rgba(13,17,23,.86);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .overlay.hidden { display: none; }
+  .overlay h2 { margin: 0; font-size: 26px; }
+  .overlay p { margin: 0; max-width: 360px; color: #c9d1d9; line-height: 1.5; font-size: 14px; }
+  .warp { color: var(--danger); font-weight: 700; }
+  button {
+    cursor: pointer;
+    background: var(--accent);
+    color: #07101f;
+    border: none;
+    padding: 11px 26px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: transform .08s ease, filter .15s ease;
+  }
+  button:hover { filter: brightness(1.1); }
+  button:active { transform: scale(.96); }
+  .hint {
+    font-size: 12px;
+    color: #6e7681;
+    text-align: center;
+  }
+  .legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #8b949e;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .legend i {
+    display: inline-block;
+    width: 11px; height: 11px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Geo<span>Dash</span> — Mirror Maze</h1>
+    <p class="subtitle">Left is right &nbsp;·&nbsp; right is left &nbsp;·&nbsp; up is down &nbsp;·&nbsp; down is up</p>
+  </header>
+
+  <div class="hud">
+    <div>Level <b id="levelNum">1</b> / <b id="levelTotal">5</b></div>
+    <div>Deaths <b id="deaths">0</b></div>
+    <div>Time <b id="time">0.0s</b></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="game" width="560" height="560"></canvas>
+    <div id="overlay" class="overlay">
+      <h2>GeoDash: Mirror Maze</h2>
+      <p>
+        Guide the <b style="color:var(--player)">gold cube</b> to the
+        <b style="color:var(--goal)">green exit</b> through the spike mazes.
+        <br><br>
+        But beware — <span class="warp">the controls are mirrored.</span>
+        Press <b>← it goes right</b>, press <b>↑ it goes down</b>.
+        Touch a <b style="color:var(--danger)">red spike</b> and you respawn.
+      </p>
+      <button id="startBtn">Start</button>
+      <p class="hint">Arrow keys / WASD to move · R to restart level · touch controls on mobile</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--player)"></i>You</span>
+    <span><i style="background:var(--goal)"></i>Exit</span>
+    <span><i style="background:var(--danger)"></i>Spike</span>
+    <span><i style="background:var(--wall)"></i>Wall</span>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
